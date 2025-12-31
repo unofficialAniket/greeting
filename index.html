@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>नया साल 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css?family=Kaushan+Script|Cabin+Sketch|Handlee&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#0d0220;color:#fff;overflow-x:hidden}
+body{font-family:'Handlee',cursive}
+
+/* ---------------- FIRST SCREEN ---------------- */
+.screen{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.screen h1{
+  font-family:'Kaushan Script',cursive;
+  font-size:48px;
+  color:#f48fb1;
+  margin-bottom:20px;
+}
+
+.screen img{width:220px}
+
+.btn{
+  margin-top:30px;
+  padding:14px 36px;
+  background:#f48fb1;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  color:white;
+  cursor:pointer;
+}
+
+/* ---------------- YEAR ANIMATION ---------------- */
+#yearScreen{display:none;position:relative}
+
+.happy{
+  font-family:'Kaushan Script',cursive;
+  font-size:90px;
+  text-align:center;
+  position:absolute;
+  top:50%;
+  width:100%;
+  opacity:0;
+  color:#f48fb1;
+  animation:in_happy 2s ease-in-out 7s forwards;
+}
+
+.new_year{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding-top:200px;
+  transition:transform 1.2s ease;
+}
+
+.new_year.moveUp{
+  transform:translateY(-260px);
+}
+
+.new_year span{
+  font-family:'Cabin Sketch',cursive;
+  font-size:170px;
+  color:#7a8fe8;
+}
+
+.eight{
+  position:absolute;
+  right:50%;
+  margin-right:-200px;
+  animation:out_2018 5s ease-in-out 5s forwards;
+}
+
+.nine{
+  position:absolute;
+  right:0;
+  margin-right:-200px;
+  animation:in_2019 6s ease-in-out forwards;
+}
+
+.balloon{
+  width:90px;height:90px;
+  background:#ffd500;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  right:0;
+  margin-right:-200px;
+  margin-top:-160px;
+  animation:in_and_out_balloon 10s ease-in-out forwards;
+}
+
+/* ---------------- PAGE 2 ---------------- */
+.page2{display:none}
+
+section{
+  min-height:100vh;
+  padding:80px 20px;
+  text-align:center;
+  position:relative;
+}
+
+.hero h1{
+  font-family:'Kaushan Script',cursive;
+  font-size:80px;
+  color:#f48fb1;
+}
+
+.quote{
+  max-width:900px;
+  margin:0px auto;
+  font-size:32px;
+  line-height:1.6;
+  color:#ffe6f0;
+}
+
+.bg{
+  position:absolute;
+  inset:0;
+  margin:auto;
+  max-height:70%;
+  opacity:.25;
+  z-index:-1;
+}
+
+.ad{
+  width:90%;
+  height:90px;
+  margin:40px auto;
+  border:2px dashed #7a8fe8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#7a8fe8;
+}
+
+/* ---------------- SHARE ---------------- */
+.creator input{
+  padding:14px;
+  width:260px;
+  border-radius:30px;
+  border:none;
+  text-align:center;
+}
+
+.shareBtns button{
+  margin:10px;
+  padding:12px 20px;
+  border-radius:25px;
+  border:none;
+  cursor:pointer;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes in_2019{
+  0%{right:0}
+  70%{right:50%;margin-right:-300px}
+  100%{right:50%}
+}
+@keyframes out_2018{
+  from{top:50%}to{top:-120%}
+}
+@keyframes in_happy{
+  from{opacity:0}to{opacity:1}
+}
+@keyframes in_and_out_balloon{
+  0%{right:0}
+  50%{right:50%;margin-right:-200px}
+  100%{top:-120%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="screen1">
+  <h1 id="senderText">आपको नया साल 2026 का तोहफ़ा 🎁</h1>
+  <img src="https://i.ibb.co/qFgF2rh3/Gift-Box.gif">
+  <button class="btn" onclick="openGift()">गिफ्ट खोलें</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="yearScreen">
+  <div class="happy">Happy New Year</div>
+  <div class="new_year" id="yearAnim">
+    <span>202</span>
+    <span class="eight">5</span>
+    <span class="nine">6</span>
+    <div class="balloon"></div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page2" id="page2">
+
+<section class="hero">
+  <h1>Happy New Year 2026</h1>
+  <p class="quote">“नया साल 2026 आपके जीवन में खुशियों की बहार लाए।”</p>
+</section>
+
+<section>
+  <p class="quote">"आज इक और बरस बीत गया उस के बग़ैर <br/> जिस के होते हुए होते थे ज़माने मेरे"</p>
+  <div class="ad">AD</div>
+</section>
+
+<section>
+  <p class="quote">“इक साल गया इक साल नया है आने को <br/> पर वक़्त का अब भी होश नहीं दीवाने को"</p>
+  <div class="ad">AD</div>
+</section>
+
+<section>
+  <p class="quote">"तू नया है तो दिखा सुब्ह नई शाम नई
+    <br/>
+वर्ना इन आँखों ने देखे हैं नए साल कई"</p>
+  <div class="ad">AD</div>
+</section>
+
+<section>
+  <p class="quote">"कुछ ख़ुशियाँ कुछ आँसू दे कर टाल गया <br/> जीवन का इक और सुनहरा साल गया"</p>
+  <div class="ad">AD</div>
+</section>
+
+<section>
+  <p class="quote">"यकुम जनवरी है नया साल है दिसम्बर में पूछूँगा क्या हाल है"</p>
+  <div class="ad">AD</div>
+</section>
+
+<section class="creator">
+  <h2>अपना शुभकामना लिंक बनाएँ</h2>
+  <input id="nameInput" placeholder="अपना नाम लिखें">
+  <br><br>
+  <button class="btn" onclick="generateLink()">Link बनाएं</button>
+
+  <p id="linkBox"></p>
+
+  <div class="shareBtns">
+    <button onclick="copyLink()">📋 Copy</button>
+    <button onclick="shareWhatsApp()">🟢 WhatsApp</button>
+    <button onclick="shareFacebook()">🔵 Facebook</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* GIFT FLOW */
+function openGift(){
+  document.getElementById("screen1").style.display="none";
+  document.getElementById("yearScreen").style.display="flex";
+
+  setTimeout(()=>{
+    document.getElementById("yearAnim").classList.add("moveUp");
+  },8500);
+
+  setTimeout(()=>{
+    document.getElementById("yearScreen").style.display="none";
+    document.getElementById("page2").style.display="block";
+    window.scrollTo(0,0);
+  },10000);
+}
+
+/* LINK */
+let finalLink="";
+function generateLink(){
+  const n=nameInput.value.trim();
+  if(!n) return alert("नाम लिखें");
+  finalLink=location.origin+location.pathname+"?from="+encodeURIComponent(n);
+  linkBox.innerText=finalLink;
+}
+
+/* SHARE */
+function copyLink(){
+  navigator.clipboard.writeText(finalLink);
+  alert("Link copied");
+}
+function shareWhatsApp(){
+  window.open("https://wa.me/?text="+encodeURIComponent(finalLink));
+}
+function shareFacebook(){
+  window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(finalLink));
+}
+</script>
+
+</body>
+</html>
